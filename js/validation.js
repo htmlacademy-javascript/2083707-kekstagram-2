@@ -12,7 +12,7 @@ const pristine = new Pristine(inputForm, {
   errorTextClass: 'img-upload__field-wrapper--error',
 });
 
-const normalizeHashtags = (value) => value.trim().toLowerCase().split(' ');
+const normalizeHashtags = (value) => value.trim().toLowerCase().split(/\s+/);
 
 const validateHashtags = (value) => {
   if (!value.trim()) {

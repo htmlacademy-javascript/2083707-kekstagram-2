@@ -5,7 +5,7 @@ const Route = {
   GET_DATA: '/data',
   SEND_DATA: '/',
 };
-const UPLOAD_BUTTON_STATUS = {
+const UploadButtonStatus = {
   DEFAULT: 'Опубликовать',
   SENDING: 'Публикую'
 };
@@ -28,14 +28,9 @@ const getData = (onSuccess, onError) => fetch(`${BASE_URL}${Route.GET_DATA}`)
     onError();
   });
 
-const blockUploadButton = () => {
-  uploadButton.disabled = true;
-  uploadButton.textContent = UPLOAD_BUTTON_STATUS.SENDING;
-};
-
-const unblockUploadButton = () => {
-  uploadButton.disabled = false;
-  uploadButton.textContent = UPLOAD_BUTTON_STATUS.DEFAULT;
+const toggleUploadButton = (isBlocked = true) => {
+  uploadButton.disabled = isBlocked;
+  uploadButton.textContent = isBlocked ? UploadButtonStatus.SENDING : UploadButtonStatus.DEFAULT;
 };
 
 const sendData = (onSuccess, onError) => {
@@ -45,7 +40,7 @@ const sendData = (onSuccess, onError) => {
       return;
     }
 
-    blockUploadButton();
+    toggleUploadButton();
     const formData = new FormData(evt.target);
 
     fetch(
@@ -64,7 +59,7 @@ const sendData = (onSuccess, onError) => {
         onError();
       })
       .finally(() => {
-        unblockUploadButton();
+        toggleUploadButton(false);
       });
   });
 };

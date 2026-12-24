@@ -55,7 +55,7 @@ let currentEffect;
 const updateScale = (value) => {
   currentScale = parseInt(value, 10);
   scaleValue.value = `${currentScale}%`;
-  previewImage.style.transform = `scale(${currentScale / 100})`;
+  previewImage.style.transform = `scale(${currentScale}%)`;
 };
 
 const cancelEffectMode = () => {
