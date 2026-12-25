@@ -10,6 +10,16 @@ const closeButton = uploadOverlay.querySelector('.img-upload__cancel');
 const body = document.body;
 const inputHashtags = inputForm.querySelector('.text__hashtags');
 const inputDescription = inputForm.querySelector('.text__description');
+const previewImage = document.querySelector('.img-upload__preview img');
+const effectsPreview = document.querySelectorAll('.effects__preview');
+
+const resetPrewiev = () => {
+  previewImage.src = '../img/error-format.svg';
+  previewImage.alt = 'Неверный формат файла. Выберите файл в формате gif, jpg, jpeg, png или webp.';
+  effectsPreview.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = '';
+  });
+};
 
 const showModal = (isVisible = true) => {
   if (isVisible) {
@@ -23,6 +33,7 @@ const showModal = (isVisible = true) => {
   resetEffectsToDefault();
   uploadOverlay.classList.add('hidden');
   body.classList.remove('modal-open');
+  resetPrewiev();
   inputForm.reset();
   resetValidation();
   document.removeEventListener('keydown', onDocumentKeydown);
@@ -30,17 +41,14 @@ const showModal = (isVisible = true) => {
 
 function onDocumentKeydown (evt) {
   if (isEscapeKey(evt)) {
-    if (document.querySelector('.error')) {
+    if (document.querySelector('.error')
+      || document.activeElement === inputHashtags
+      || document.activeElement === inputDescription
+      || closeButton.disabled) {
       return;
     }
     evt.preventDefault();
     showModal(false);
-  }
-}
-
-function onFieldKeydown (evt) {
-  if (isEscapeKey(evt)) {
-    evt.stopPropagation();
   }
 }
 
@@ -54,9 +62,6 @@ const connectForm = () => {
     evt.preventDefault();
     showModal(false);
   });
-
-  inputHashtags.addEventListener('keydown', onFieldKeydown);
-  inputDescription.addEventListener('keydown', onFieldKeydown);
 };
 
 const closeForm = () => showModal(false);

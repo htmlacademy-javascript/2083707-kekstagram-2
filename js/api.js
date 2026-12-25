@@ -12,6 +12,7 @@ const UploadButtonStatus = {
 
 const inputForm = document.querySelector('.img-upload__form');
 const uploadButton = inputForm.querySelector('.img-upload__submit');
+const closeFormButton = inputForm.querySelector('.img-upload__cancel');
 
 const getData = (onSuccess, onError) => fetch(`${BASE_URL}${Route.GET_DATA}`)
   .then((response) => {
@@ -33,6 +34,10 @@ const toggleUploadButton = (isBlocked = true) => {
   uploadButton.textContent = isBlocked ? UploadButtonStatus.SENDING : UploadButtonStatus.DEFAULT;
 };
 
+const toggleCloseForm = (isBlocked = true) => {
+  closeFormButton.disabled = isBlocked;
+};
+
 const sendData = (onSuccess, onError) => {
   inputForm.addEventListener('submit', (evt) => {
     evt.preventDefault();
@@ -41,6 +46,7 @@ const sendData = (onSuccess, onError) => {
     }
 
     toggleUploadButton();
+    toggleCloseForm();
     const formData = new FormData(evt.target);
 
     fetch(
@@ -59,6 +65,7 @@ const sendData = (onSuccess, onError) => {
         onError();
       })
       .finally(() => {
+        toggleCloseForm(false);
         toggleUploadButton(false);
       });
   });

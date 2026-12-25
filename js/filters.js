@@ -10,6 +10,7 @@ const Filter = {
 
 const filtersContainer = document.querySelector('.img-filters');
 const filtersForm = filtersContainer.querySelector('.img-filters__form');
+let activeButton = filtersForm.querySelector('.img-filters__button--active');
 let currentFilter = Filter.DEFAULT;
 let photos = [];
 
@@ -30,9 +31,9 @@ const onFilterClick = (evt, callback) => {
     return;
   }
 
-  const defaultActiveButton = filtersForm.querySelector('.img-filters__button--active');
-  defaultActiveButton.classList.remove('img-filters__button--active');
+  activeButton.classList.remove('img-filters__button--active');
   clickedButton.classList.add('img-filters__button--active');
+  activeButton = clickedButton;
 
   currentFilter = clickedButton.id;
   callback(getFilteredPhotos());

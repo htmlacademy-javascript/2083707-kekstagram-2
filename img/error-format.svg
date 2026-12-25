@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320">
+  <!-- Фон -->
+  <rect x="0" y="0" width="640" height="320" rx="20" fill="#FFF5F5" />
+  <rect x="10" y="10" width="620" height="300" rx="16" fill="none" stroke="#F2C4C4" stroke-width="2" stroke-dasharray="8 6" />
+
+  <!-- Иконка файла -->
+  <g transform="translate(280, 40)">
+    <!-- Лист с загнутым уголком -->
+    <path d="M20 0 H60 L80 20 V100 A10 10 0 0 1 70 110 H20 A10 10 0 0 1 10 100 V10 A10 10 0 0 1 20 0 Z" fill="#FFFFFF" stroke="#D98A8A" stroke-width="3" />
+    <path d="M60 0 L60 20 L80 20 Z" fill="#F2C4C4" stroke="#D98A8A" stroke-width="3" stroke-linejoin="round" />
+    <!-- Строки текста на листе -->
+    <line x1="26" y1="40" x2="64" y2="40" stroke="#E8A0A0" stroke-width="4" stroke-linecap="round" />
+    <line x1="26" y1="56" x2="64" y2="56" stroke="#E8A0A0" stroke-width="4" stroke-linecap="round" />
+    <line x1="26" y1="72" x2="52" y2="72" stroke="#E8A0A0" stroke-width="4" stroke-linecap="round" />
+    <!-- Круг с крестиком -->
+    <circle cx="74" cy="88" r="24" fill="#E5484D" stroke="#FFFFFF" stroke-width="4" />
+    <path d="M66 80 L82 96 M82 80 L66 96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" />
+  </g>
+
+  <!-- Текст -->
+  <text x="320" y="212" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#3D2B2B">
+    Неверный формат файла.
+  </text>
+  <text x="320" y="248" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#7A5C5C">
+    Выберите файл в формате
+  </text>
+  <text x="320" y="278" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#C2452F">
+    gif, jpg, jpeg, png или webp.
+  </text>
+</svg>

@@ -60,7 +60,7 @@ const updateScale = (value) => {
 
 const cancelEffectMode = () => {
   sliderContainer.classList.add('hidden');
-  previewImage.style.filter = 'none';
+  previewImage.style.filter = '';
   currentEffect = null;
   effectLevel.value = '';
 };
