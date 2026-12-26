@@ -3,6 +3,11 @@ import { resetValidation } from './validation.js';
 import { resetEffectsToDefault } from './effects.js';
 import { uploadPhoto } from './upload-photo.js';
 
+const ErrorMessage = {
+  URL: '../img/error-format.svg',
+  MESSAGE: 'Неверный формат файла. Выберите файл в формате gif, jpg, jpeg, png или webp.',
+};
+
 const inputForm = document.querySelector('.img-upload__form');
 const inputUpload = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
@@ -14,8 +19,8 @@ const previewImage = document.querySelector('.img-upload__preview img');
 const effectsPreview = document.querySelectorAll('.effects__preview');
 
 const resetPrewiev = () => {
-  previewImage.src = '../img/error-format.svg';
-  previewImage.alt = 'Неверный формат файла. Выберите файл в формате gif, jpg, jpeg, png или webp.';
+  previewImage.src = ErrorMessage.URL;
+  previewImage.alt = ErrorMessage.MESSAGE;
   effectsPreview.forEach((effectPreview) => {
     effectPreview.style.backgroundImage = '';
   });
